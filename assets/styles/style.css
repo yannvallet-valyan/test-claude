@@ -1,0 +1,235 @@
+/* Reset et styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #87CEEB;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Container principal du jeu */
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#game-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* HUD (Interface utilisateur) */
+#hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Viseur central */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+}
+
+#crosshair::before,
+#crosshair::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+#crosshair::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+#crosshair::after {
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+/* Inventaire */
+#inventory {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+}
+
+.inventory-slot {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(139, 139, 139, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.inventory-slot.selected {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.inventory-slot .slot-number {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.inventory-slot .block-name {
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Informations de debug */
+#debug-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    pointer-events: auto;
+}
+
+#debug-info div {
+    margin-bottom: 5px;
+}
+
+/* Écran de démarrage */
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.5s;
+}
+
+#start-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#start-screen h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#start-screen p {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.controls-info {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+}
+
+.controls-info h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.controls-info ul {
+    list-style: none;
+    text-align: left;
+}
+
+.controls-info li {
+    padding: 8px 0;
+    font-size: 1rem;
+}
+
+.controls-info strong {
+    color: #FFD700;
+}
+
+/* Curseur pour le pointer lock */
+body.pointer-locked {
+    cursor: none;
+}
+
+/* Styles responsives */
+@media (max-width: 768px) {
+    #debug-info {
+        font-size: 10px;
+        padding: 5px;
+    }
+
+    .inventory-slot {
+        width: 40px;
+        height: 40px;
+    }
+
+    #start-screen h1 {
+        font-size: 2.5rem;
+    }
+
+    #start-screen p {
+        font-size: 1.2rem;
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "minecraft-clone",
+  "version": "1.0.0",
+  "description": "Mini-jeu Minecraft browser avec architecture modulaire",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "minecraft",
+    "threejs",
+    "game",
+    "voxel"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

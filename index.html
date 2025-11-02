@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Clone - Browser Game</title>
+    <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+    <!-- Container principal du jeu -->
+    <div id="game-container">
+        <!-- Le canvas Three.js sera inséré ici -->
+    </div>
+
+    <!-- Interface utilisateur (HUD) -->
+    <div id="hud">
+        <!-- Viseur au centre de l'écran -->
+        <div id="crosshair"></div>
+
+        <!-- Inventaire en bas de l'écran -->
+        <div id="inventory"></div>
+
+        <!-- Informations de debug (optionnel) -->
+        <div id="debug-info">
+            <div id="fps">FPS: 0</div>
+            <div id="position">Position: (0, 0, 0)</div>
+            <div id="selected-block">Bloc: Herbe</div>
+        </div>
+    </div>
+
+    <!-- Écran de démarrage -->
+    <div id="start-screen">
+        <h1>Minecraft Clone</h1>
+        <p>Cliquez pour commencer</p>
+        <div class="controls-info">
+            <h3>Contrôles</h3>
+            <ul>
+                <li><strong>ZQSD / Flèches</strong> - Déplacements</li>
+                <li><strong>Souris</strong> - Regarder autour</li>
+                <li><strong>Clic gauche</strong> - Détruire un bloc</li>
+                <li><strong>Clic droit</strong> - Placer un bloc</li>
+                <li><strong>1-6</strong> - Sélectionner un bloc</li>
+                <li><strong>Espace</strong> - Sauter</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chargement de Three.js depuis CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+
+    <!-- Point d'entrée du jeu (module ES6) -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
